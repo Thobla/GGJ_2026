@@ -1,0 +1,24 @@
+import { createCanvas } from "./canvas.js";
+import { createColorArray } from "./canvas.js";
+import { drawColorArray } from "./canvas.js";
+var count = 0;
+const mainDiv = document.createElement("div");
+mainDiv.id = "mainDiv";
+const body = document.body;
+body.appendChild(mainDiv);
+const myButton = document.createElement("button");
+myButton.id = "myButton";
+myButton.innerText = "Button";
+mainDiv.appendChild(myButton);
+myButton.addEventListener("click", () => {
+    let text = document.createElement("p");
+    text.innerText = `Text number ${incrementCount()}`;
+    mainDiv.appendChild(text);
+});
+var incrementCount = () => {
+    return ++count;
+};
+var { canvas, ctx } = createCanvas();
+var testArray = createColorArray(100, 50);
+drawColorArray(ctx, testArray);
+//# sourceMappingURL=main.js.map
